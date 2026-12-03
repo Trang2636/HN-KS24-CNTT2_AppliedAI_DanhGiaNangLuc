@@ -2,6 +2,7 @@ package vn.rikkei.helpdesk.ticket;
 
 import jakarta.validation.Valid;
 import java.net.URI;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -31,6 +32,16 @@ public class TicketController {
         return ticketService.search(status, priority, page, size);
     }
 
+    @GetMapping("/sla-breaches")
+    public List<SlaBreachResponse> slaBreaches() {
+        return ticketService.getSlaBreaches();
+    }
+
+    @GetMapping("/stats")
+    public TicketStatsResponse stats() {
+        return ticketService.getStats();
+    }
+
     @GetMapping("/{id}")
     public TicketResponse getById(@PathVariable Long id) {
         return ticketService.getById(id);
@@ -45,5 +56,10 @@ public class TicketController {
     @PatchMapping("/{id}/status")
     public TicketResponse changeStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest req) {
         return ticketService.changeStatus(id, req.status());
+    }
+
+    @PostMapping("/{id}/assign")
+    public TicketResponse assign(@PathVariable Long id, @Valid @RequestBody AssignTicketRequest req) {
+        return ticketService.assign(id, req.assignee());
     }
 }
